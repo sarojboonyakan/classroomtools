@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Hub Ultimate Tools</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Kanit', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between">
+
+    <!-- เมนูบาร์หลัก -->
+    <nav id="main-nav" class="bg-slate-800 border-b border-slate-700 shadow-md sticky top-0 z-40">
+        <div class="max-w-4xl mx-auto px-4 flex justify-between items-center h-16">
+            <span class="font-bold text-base sm:text-lg text-indigo-400 flex items-center gap-2">🏫 Classroom Hub</span>
+            <div class="flex gap-1 sm:gap-2 text-xs">
+                <button onclick="switchTab('page1')" id="btn-page1" class="px-2.5 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 font-bold text-slate-300 transition">📱 Vote</button>
+                <button onclick="switchTab('page2')" id="btn-page2" class="px-2.5 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 font-bold text-slate-300 transition">📱 Psych</button>
+                <button onclick="switchTab('page3')" id="btn-page3" class="px-2.5 py-2 rounded-lg bg-indigo-600 font-bold text-white transition">📱 Teacher</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- พื้นที่แสดงเนื้อหาหลัก -->
+    <main id="main-content" class="flex-grow max-w-4xl w-full mx-auto p-4 mt-2 mb-8">
+        
+        <!-- ================= PAGE 1: Student Vote ================= -->
+        <section id="page1" class="tab-content hidden">
+            <div class="bg-slate-800/40 border border-slate-800 p-5 rounded-2xl shadow-xl">
+                <div class="mb-5">
+                    <h2 class="text-xl font-bold text-indigo-400">📱 Student Vote (ป้ายไฟชูโชว์ครู)</h2>
+                    <p class="text-xs text-slate-400">เลือกรอบแล้วกดปุ่มเพื่อเปลี่ยนจอเป็นป้ายไฟขนาดใหญ่</p>
+                    <div class="mt-3 bg-slate-900/80 px-4 py-2 rounded-xl inline-flex items-center gap-3 border border-slate-700">
+                        <span class="text-xs font-bold text-slate-400">📸 โหวตรอบที่: <span id="global-round" class="text-white text-sm bg-indigo-600 px-2 py-0.5 rounded ml-1">1</span></span>
+                        <button onclick="adjustRound(1)" class="text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded">+</button>
+                        <button onclick="adjustRound(-1)" class="text-xs bg-slate-700 hover:bg-slate-600 px-2 py-1 rounded">-</button>
+                        <button onclick="resetGlobalRound()" class="text-[10px] text-rose-400 underline ml-2">รีเซ็ต</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="openVoteConfig('⭐ ให้คะแนน 1–10', 'number10')" class="flex items-center justify-between p-4 bg-slate-800 hover:bg-slate-700/80 border border-slate-700/50 rounded-xl transition group text-left">
+                        <span class="font-medium text-slate-200">⭐ ให้คะแนน 1–10</span>
+                        <span class="text-indigo-400 group-hover:translate-x-1 transition">➡️</span>
+                    </button>
+                    <button onclick="openVoteConfig('😊 ระดับความรู้สึก', 'emoji')" class="flex items-center justify-between p-4 bg-slate-800 hover:bg-slate-700/80 border border-slate-700/50 rounded-xl transition group text-left">
+                        <span class="font-medium text-slate-200">😊 ระดับความรู้สึก</span>
+                        <span class="text-indigo-400 group-hover:translate-x-1 transition">➡️</span>
+                    </button>
+                    <button onclick="openVoteConfig('👍/👎 เห็นด้วย/ไม่เห็นด้วย', 'updown')" class="flex items-center justify-between p-4 bg-slate-800 hover:bg-slate-700/80 border border-slate-700/50 rounded-xl transition group text-left">
+                        <span class="font-medium text-slate-200">👍 / 👎 ใช่ / ไม่ใช่</span>
+                        <span class="text-indigo-400 group-hover:translate-x-1 transition">➡️</span>
+                    </button>
+                    <button onclick="openVoteConfig('✔️/❌ ถูก หรือ ผิด', 'checkx')" class="flex items-center justify-between p-4 bg-slate-800 hover:bg-slate-700/80 border border-slate-700/50 rounded-xl transition group text-left">
+                        <span class="font-medium text-slate-200">✔️ / ❌ ถูก หรือ ผิด</span>
+                        <span class="text-indigo-400 group-hover:translate-x-1 transition">➡️</span>
+                    </button>
+                    <button onclick="openVoteConfig('🟢/🔴 สัญญาณไฟ', 'light')" class="flex items-center justify-between p-4 bg-slate-800 hover:bg-slate-700/80 border border-slate-700/50 rounded-xl transition group text-left">
+                        <span class="font-medium text-slate-200">🟢 / 🔴 ไฟเขียว / ไฟแดง</span>
+                        <span class="text-indigo-400 group-hover:translate-x-1 transition">➡️</span>
+                    </button>
+                    <button onclick="openVoteConfig('🅰️ ตัวเลือก A B C D', 'abcd')" class="flex items-center justify-between p-4 bg-slate-800 hover:bg-slate-700/80 border border-slate-700/50 rounded-xl transition group text-left">
+                        <span class="font-medium text-slate-200">🅰️ เลือกตอบ A B C D</span>
+                        <span class="text-indigo-400 group-hover:translate-x-1 transition">➡️</span>
+                    </button>
+                    <button onclick="openVoteConfig('1️⃣ 2️⃣ 3️⃣ 4️⃣ เลือกข้อ', 'num4')" class="flex items-center justify-between p-4 bg-slate-800 hover:bg-slate-700/80 border border-slate-700/50 rounded-xl transition group text-left">
+                        <span class="font-medium text-slate-200">1️⃣ 2️⃣ 3️⃣ 4️⃣ เลือกข้อ 1-4</span>
+                        <span class="text-indigo-400 group-hover:translate-x-1 transition">➡️</span>
+                    </button>
+                    <button onclick="openVoteConfig('🎯 จริง / เท็จ', 'tf')" class="flex items-center justify-between p-4 bg-slate-800 hover:bg-slate-700/80 border border-slate-700/50 rounded-xl transition group text-left">
+                        <span class="font-medium text-slate-200">🎯 จริง / เท็จ (True/False)</span>
+                        <span class="text-indigo-400 group-hover:translate-x-1 transition">➡️</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: Psychology Tools ================= -->
+        <section id="page2" class="tab-content hidden">
+            <div class="space-y-6">
+                <!-- หมวดที่ 1: การ์ดฮอร์โมนแห่งความรัก -->
+                <div class="bg-slate-800/40 border border-slate-800 p-5 rounded-2xl shadow-xl">
+                    <h2 class="text-lg font-bold text-pink-400 mb-1">❤️ การ์ดฮอร์โมนแห่งความรัก</h2>
+                    <p class="text-xs text-slate-400 mb-4">คลิกเลือกฮอร์โมนเพื่อเปิดการ์ดข้อมูลคำอธิบายขนาดใหญ่</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="openPsychCard('Dopamine', '❤️', 'Dopamine', 'ฮอร์โมนแห่งความหลงใหลและความตื่นเต้น เกิดขึ้นในช่่วงรักแรกพบ ทำให้รู้สึกมีความสุข สมหวัง อยากเจอ อยากอยู่ใกล้ชิดตลอดเวลา และโฟกัสที่คนรักเป็นพิเศษ', 'bg-rose-600')" class="py-4 bg-slate-800 border border-slate-700 rounded-xl font-medium text-slate-200 hover:bg-slate-700 transition">❤️ Dopamine</button>
+                        <button onclick="openPsychCard('Oxytocin', '🤝', 'Oxytocin', 'ฮอร์โมนแห่งความผูกพันและความไว้เนื้อเชื่อใจ หลั่งออกมาเมื่อมีการสัมผัส โอบกอด หรืออยู่ใกล้กันนาน ๆ ช่วยสร้างความสัมพันธ์ที่มั่นคงและยาวนาน', 'bg-emerald-600')" class="py-4 bg-slate-800 border border-slate-700 rounded-xl font-medium text-slate-200 hover:bg-slate-700 transition">🤝 Oxytocin</button>
+                        <button onclick="openPsychCard('Serotonin', '😊', 'Serotonin', 'สารสื่อประสาทที่ควบคุมอารมณ์และความรู้สึกมั่นคง ในช่วงคลั่งรัก สารนี้อาจลดลงทำให้เกิดอาการกระวนกระวาย คิดถึงวนเวียน แต่เมื่อรักมั่นคงจะช่วยสร้างความสงบสุขใจ', 'bg-indigo-600')" class="py-4 bg-slate-800 border border-slate-700 rounded-xl font-medium text-slate-200 hover:bg-slate-700 transition">😊 Serotonin</button>
+                        <button onclick="openPsychCard('Adrenaline', '😳', 'Adrenaline', 'ฮอร์โมนที่หลั่งออกมาเมื่อเจอคนที่ใช่ ทำให้อัตราการเต้นของหัวใจเพิ่มขึ้น ใจสั่น หน้าแดง มือสั่น เหงื่อออก และตื่นเต้นอย่างรุนแรงเมื่อได้สบตา', 'bg-amber-500 text-slate-950')" class="py-4 bg-slate-800 border border-slate-700 rounded-xl font-medium text-slate-200 hover:bg-slate-700 transition">😳 Adrenaline</button>
+                    </div>
+                </div>
+
+                <!-- หมวดที่ 2: ทฤษฎีสามเหลี่ยมความรัก (องค์ประกอบ 3 ด้าน) -->
+                <div class="bg-slate-800/40 border border-slate-800 p-5 rounded-2xl shadow-xl">
+                    <h2 class="text-lg font-bold text-red-400 mb-1">📐 Sternberg: องค์ประกอบความรัก (3 ด้าน)</h2>
+                    <p class="text-xs text-slate-400 mb-4">3 แกนหลักตามทฤษฎีสามเหลี่ยมแห่งความรักของ Robert Sternberg</p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                        <button onclick="openPsychCard('Passion', '❤️', 'Passion (ความหลงใหล / แรงดึงดูด)', 'ความรู้สึกดึงดูด ตื่นเต้น โรแมนติก และต้องการชิดใกล้ทางเสน่หาอย่างรุนแรง ตัวอย่างพฤติกรรมคือใจเต้น คิดถึง เขิน และอยากเจอหน้าทุกวัน มีความสัมพันธ์กับฮอร์โมน Dopamine และ Adrenaline เป็นหลัก', 'bg-rose-600')" class="py-3 bg-slate-800 border border-slate-700 rounded-xl text-left px-4 text-xs sm:text-sm font-medium hover:bg-slate-700 transition flex justify-between items-center">
+                            <span>❤️ Passion = ความหลงใหล / แรงดึงดูด</span> <span>➡️</span>
+                        </button>
+                        <button onclick="openPsychCard('Intimacy', '🤝', 'Intimacy (ความใกล้ชิด / ความเข้าใจ)', 'ความเข้าใจ ไว้วางใจ รู้สึกสบายใจ และการเปิดใจคุยกันอย่างสนิทใจ สามารถรับฟัง ปรึกษากันได้ และพร้อมที่จะเป็นตัวของตัวเองอย่างเต็มที่เมื่ออยู่ด้วยกัน ผูกพันแน่นแฟ้นด้วยฮอร์โมน Oxytocin', 'bg-emerald-600')" class="py-3 bg-slate-800 border border-slate-700 rounded-xl text-left px-4 text-xs sm:text-sm font-medium hover:bg-slate-700 transition flex justify-between items-center">
+                            <span>🤝 Intimacy = ความใกล้ชิด / ความเข้าใจ</span> <span>➡️</span>
+                        </button>
+                        <button onclick="openPsychCard('Commitment', '💍', 'Commitment (การตัดสินใจ / ความผูกพัน)', 'การตัดสินใจเลือกที่จะอยู่ด้วยกัน รักษาสัญญา ซื่อสัตย์ มั่นคง และรับผิดชอบต่อความสัมพันธ์ พร้อมร่วมมือกันฟันฝ่าอุปสรรคต่าง ๆ ไปด้วยกันในระยะยาวอย่างมีสติ', 'bg-cyan-600')" class="py-3 bg-slate-800 border border-slate-700 rounded-xl text-left px-4 text-xs sm:text-sm font-medium hover:bg-slate-700 transition flex justify-between items-center">
+                            <span>💍 Commitment = การตัดสินใจ / ความผูกพัน</span> <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- หมวดที่ 3: รูปแบบความรัก 7 แบบ ของ Sternberg -->
+                <div class="bg-slate-800/40 border border-slate-800 p-5 rounded-2xl shadow-xl">
+                    <h2 class="text-lg font-bold text-violet-400 mb-1">🔮 Sternberg: รูปแบบความรัก 7 แบบ</h2>
+                    <p class="text-xs text-slate-400 mb-4">รูปแบบความรักลึกซึ้งที่เกิดจากการผสมผสานแกนสามเหลี่ยม</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button onclick="openPsychCard('Infatuation', '💘', 'Infatuation', 'ความรักที่มีเพียง Passion (ความหลงใหล) อย่างเดียว รู้สึกตื่นเต้น หลงใหลรุนแรง ใจเต้น คิดถึงตลอดเวลา แต่อาจจางหายได้ง่ายหากขาดความเข้าใจและความผูกพันลึกซึ้งร่วมกัน', 'bg-pink-600')" class="p-3 bg-slate-800 border border-slate-700 rounded-xl text-left flex justify-between items-center text-xs sm:text-sm hover:bg-slate-700 transition">
+                            <span>💘 Infatuation</span> <span>➡️</span>
+                        </button>
+                        <button onclick="openPsychCard('Liking', '👯', 'Liking', 'ความรักที่มีเฉพาะ Intimacy (ความใกล้ชิด) อย่างเดียว รู้สึกติดต่อสนิทใจ ปลอดภัย และเป็นตัวของตัวเองได้เต็มที่ เป็นความสัมพันธ์ที่อบอุ่นรูปแบบเพื่อนสนิทหรือกัลยาณมิตร', 'bg-teal-600')" class="p-3 bg-slate-800 border border-slate-700 rounded-xl text-left flex justify-between items-center text-xs sm:text-sm hover:bg-slate-700 transition">
+                            <span>👯 Liking</span> <span>➡️</span>
+                        </button>
+                        <button onclick="openPsychCard('Empty Love', '💍', 'Empty Love', 'ความรักที่มีเฉพาะ Commitment (ความผูกมัด) อย่างเดียว ไร้ซึ่งความตื่นเต้นหวือหวา และไม่มีความลึกซึ้งผูกพันทางใจ มักอยู่ร่วมกันตามหน้าที่หรือข้อตกลง', 'bg-slate-600')" class="p-3 bg-slate-800 border border-slate-700 rounded-xl text-left flex justify-between items-center text-xs sm:text-sm hover:bg-slate-700 transition">
+                            <span>💍 Empty Love</span> <span>➡️</span>
+                        </button>
+                        <button onclick="openPsychCard('Romantic Love', '❤️🤝', 'Romantic Love', 'รักแบบโปรโมชั่น การผสมผสานที่ลงตัวระหว่าง Passion + Intimacy มีทั้งความตื่นเต้นเสน่หาและความสนิทใจอบอุ่นผูกพัน แต่ยังไม่ได้มีการตัดสินใจวางแผนอนาคตร่วมกันในระยะยาว', 'bg-rose-500')" class="p-3 bg-slate-800 border border-slate-700 rounded-xl text-left flex justify-between items-center text-xs sm:text-sm hover:bg-slate-700 transition">
+                            <span>❤️🤝 Romantic Love = รักแบบโปรโมชั่น</span> <span>➡️</span>
+                        </button>
+                        <button onclick="openPsychCard('Fatuous Love', '❤️💍', 'Fatuous Love', 'รักเร็ว ตัดสินใจเร็ว การผสมผสานระหว่าง Passion + Commitment หลงใหลรุนแรงจนนำไปสู่การแต่งงานหรือผูกมัดรวดเร็ว โดยที่ยังไม่รู้จักตัวตนแท้จริงหรือสนิทใจกันดีพอ', 'bg-purple-600')" class="p-3 bg-slate-800 border border-slate-700 rounded-xl text-left flex justify-between items-center text-xs sm:text-sm hover:bg-slate-700 transition">
+                            <span>❤️💍 Fatuous Love = รักเร็ว ตัดสินใจเร็ว</span> <span>➡️</span>
+                        </button>
+                        <button onclick="openPsychCard('Companionate Love', '🤝💍', 'Companionate Love', 'รักแบบเพื่อนคู่ชีวิต การผสมผสานระหว่าง Intimacy + Commitment เน้นความอบอุ่น เข้าใจ มั่นคง ซื่อสัตย์ และพร้อมเดินร่วมทางกันยาวนาน แม้ความหวือหวาตื่นเต้นจะลดน้อยลงตามเวลา', 'bg-emerald-600')" class="p-3 bg-slate-800 border border-slate-700 rounded-xl text-left flex justify-between items-center text-xs sm:text-sm hover:bg-slate-700 transition">
+                            <span>🤝💍 Companionate Love = รักแบบเพื่อนคู่ชีวิต</span> <span>➡️</span>
+                        </button>
+                        <button onclick="openPsychCard('Consummate Love', '❤️🤝💍', 'Consummate Love', 'ความรักในอุดมคติที่สมบูรณ์แบบที่สุด มีองค์ประกอบครบถ้วนทั้ง 3 ด้าน: ทั้งความหลงใหลเสน่หา (Passion) ความใกล้ชิดสนิทใจ (Intimacy) และความมั่นคงซื่อสัตย์ร่วมมือกันยาวนาน (Commitment)', 'bg-indigo-600')" class="p-3 bg-slate-800 border border-slate-700 rounded-xl text-left flex justify-between items-center text-xs sm:text-sm hover:bg-slate-700 transition sm:col-span-2 text-center font-bold">
+                            <span>❤️🤝💍 Consummate Love (รักสมบูรณ์แบบ)</span> <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: Teacher Tools ================= -->
+        <section id="page3" class="tab-content block">
+            <div class="bg-slate-800/40 border border-slate-800 p-5 rounded-2xl shadow-xl">
+                <div class="mb-5">
+                    <h2 class="text-xl font-bold text-emerald-400">📱 Teacher Tools</h2>
+                    <p class="text-xs text-slate-400">ชุดเครื่องมือช่วยสอนหน้าห้องเรียน</p>
+                </div>
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center p-4 bg-slate-800 border border-slate-700 rounded-xl">
+                        <div><span class="font-medium text-slate-200">🎡 วงล้อสุ่มดวง (Lucky Wheel)</span></div>
+                        <button onclick="openToolModal('wheel')" class="bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded-xl text-xs font-bold transition">เปิดใช้</button>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-slate-800 border border-slate-700 rounded-xl">
+                        <div><span class="font-medium text-slate-200">🎲 สุ่มเลขดิจิทัล (Random Number - ไม่ซ้ำได้)</span></div>
+                        <button onclick="openToolModal('randnum')" class="bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded-xl text-xs font-bold transition">เปิดใช้</button>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-slate-800 border border-slate-700 rounded-xl">
+                        <div><span class="font-medium text-slate-200">👨‍🎓 สุ่มรายชื่อนักเรียน (Student Picker)</span></div>
+                        <button onclick="openToolModal('names')" class="bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded-xl text-xs font-bold transition">เปิดใช้</button>
+                    </div>
+                    <div class="flex justify-between items-center p-4 bg-slate-800 border border-slate-700 rounded-xl">
+                        <div><span class="font-medium text-slate-200">⏱ / ⏳ นาฬิกาจับเวลา & นับถอยหลัง (ตั้งเวลาได้)</span></div>
+                        <button onclick="openToolModal('timer')" class="bg-emerald-600 hover:bg-emerald-500 px-4 py-2 rounded-xl text-xs font-bold transition">เปิดใช้</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- หน้าป้ายไฟขยายตัวยักษ์ -->
+    <section id="neon-sign-screen" class="fixed inset-0 flex flex-col justify-between p-6 hidden z-50 select-none">
+        <div class="flex justify-between items-center bg-black/20 px-4 py-3 rounded-2xl backdrop-blur-sm">
+            <span id="neon-top-left" class="text-xs font-bold text-white/90">📸 รูปที่: <span class="vote-current-round-ui underline text-sm">1</span></span>
+            <span id="neon-badge-title" class="text-xs font-bold bg-white/20 px-3 py-1 rounded-lg">คะแนน</span>
+        </div>
+        <div id="neon-card-body" class="flex-grow flex flex-col items-center justify-center p-4 text-center overflow-y-auto max-h-[75vh]">
+            <div id="neon-main-text" class="text-[20vh] sm:text-[25vh] font-black text-white leading-none drop-shadow-[0_12px_15px_rgba(0,0,0,0.4)] animate-pulse mb-4">-</div>
+            <div id="neon-desc-text" class="max-w-md w-full bg-black/40 text-white p-5 rounded-3xl border border-white/10 text-sm sm:text-base text-left backdrop-blur-sm shadow-inner hidden overflow-y-auto max-h-[40vh]"></div>
+        </div>
+        <div class="w-full max-w-md mx-auto">
+            <div id="neon-controls-vote" class="grid grid-cols-2 gap-4 hidden">
+                <button onclick="backToPad()" class="bg-white/20 hover:bg-white/30 text-white font-bold py-4 rounded-2xl text-xs sm:text-sm transition backdrop-blur-sm">✏️ โหวตใหม่รอบเดิม</button>
+                <button onclick="nextVoteRound()" class="bg-white text-slate-900 font-bold py-4 rounded-2xl text-xs sm:text-sm shadow-xl transition">➡️ ไปโหวตรูปถัดไป</button>
+            </div>
+            <div id="neon-controls-psych" class="hidden">
+                <button onclick="backToPad()" class="w-full bg-white text-slate-900 font-bold py-4 rounded-2xl text-sm shadow-xl transition text-center">⬅️ ปิดการ์ด ย้อนกลับ</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- แผงคีย์แพดสำหรับหน้าต่างโหวต -->
+    <section id="vote-pad-panel" class="fixed inset-0 bg-slate-900 overflow-y-auto p-4 hidden z-50">
+        <div class="max-w-md mx-auto my-8 bg-slate-800 p-6 rounded-3xl border border-slate-700 shadow-2xl text-center">
+            <h3 id="vote-pad-title" class="text-xl font-bold text-white mb-1">ประเภทการโหวต</h3>
+            <p class="text-xs text-indigo-400 mb-6 font-bold">รอบภาพที่: <span class="vote-current-round-ui">1</span></p>
+            <div id="vote-pad-buttons-container" class="grid grid-cols-2 gap-3 mb-6"></div>
+            <button onclick="closeVotePad()" class="w-full bg-slate-700 hover:bg-slate-600 text-slate-200 py-3 rounded-2xl text-sm font-bold transition">❌ กลับเมนูหลัก</button>
+        </div>
+    </section>
+
+    <!-- ป๊อปอัปเครื่องมือช่วยสอนของคุณครู -->
+    <section id="tools-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-slate-800 border border-slate-700 rounded-3xl max-w-lg w-full p-5 shadow-2xl relative">
+            <button onclick="closeToolsModal()" class="absolute top-4 right-4 bg-slate-700 text-slate-300 w-8 h-8 rounded-full font-bold hover:bg-rose-600 hover:text-white transition">✕</button>
+            <div id="tools-modal-content" class="mt-4 text-slate-200"></div>
+        </div>
+    </section>
+
+    <footer id="global-footer" class="text-center py-4 text-xs text-slate-700 border-t border-slate-800/40 bg-slate-900">
+        © 2026 Ultimate Classroom Box. All rights reserved.
+    </footer>
+
+    <!-- =========================================================================
+         JAVASCRIPT CONTROLLER
+         ========================================================================= -->
+    <script>
+        let currentRound = 1;
+        let activeVoteType = '';
+        let activeVoteTitle = '';
+        let countdownInterval;
+        
+        let availableNumbers = [];
+        let drawnNumbers = [];
+
+        function adjustRound(val) { currentRound = Math.max(1, currentRound + val); updateRoundUI(); }
+        function resetGlobalRound() { if(confirm('ต้องการรีเซ็ตรอบกลับไปรูปที่ 1 ใหม่?')) { currentRound = 1; updateRoundUI(); } }
+        function updateRoundUI() { document.querySelectorAll('.vote-current-round-ui').forEach(el => el.innerText = currentRound); document.getElementById('global-round').innerText = currentRound; }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.replace('block', 'hidden'));
+            document.getElementById(tabId).classList.replace('hidden', 'block');
+            ['page1', 'page2', 'page3'].forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                if (id === tabId) { btn.className = "px-2.5 py-2 rounded-lg bg-indigo-600 font-bold text-white transition"; } 
+                else { btn.className = "px-2.5 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 font-bold text-slate-300 transition"; }
+            });
+        }
+
+        const votePresets = {
+            number10: { btns: ['1','2','3','4','5','6','7','8','9','10'], col: 'grid-cols-2 sm:grid-cols-5' },
+            emoji: { btns: ['😍','😊','😐','😥','😡'], col: 'grid-cols-5' },
+            updown: { btns: ['👍 ใช่','👎 ไม่ใช่'], col: 'grid-cols-2' },
+            checkx: { btns: ['✔️ ถูก','❌ ผิด'], col: 'grid-cols-2' },
+            light: { btns: ['🟢 ผ่าน','🔴 หยุด'], col: 'grid-cols-2' },
+            abcd: { btns: ['🅰️ A','🅱️ B','🅲 C','🅳 D'], col: 'grid-cols-2' },
+            num4: { btns: ['1️⃣ ข้อ 1','2️⃣ ข้อ 2','3️⃣ ข้อ 3','4️⃣ ข้อ 4'], col: 'grid-cols-2' },
+            tf: { btns: ['🎯 จริง','🏳️ เท็จ'], col: 'grid-cols-2' }
+        };
+
+        function openVoteConfig(title, type) {
+            activeVoteType = type; activeVoteTitle = title;
+            document.getElementById('vote-pad-title').innerText = title;
+            const container = document.getElementById('vote-pad-buttons-container');
+            container.className = `grid gap-3 mb-6 ${votePresets[type].col}`;
+            
+            let html = '';
+            votePresets[type].btns.forEach(val => {
+                html += `<button onclick="triggerVoteNeon('${val}')" class="py-5 bg-indigo-600 text-white font-bold rounded-2xl text-xl hover:bg-indigo-500 transition border border-indigo-400/20 shadow-md">${val}</button>`;
+            });
+            container.innerHTML = html;
+            updateRoundUI();
+            document.getElementById('vote-pad-panel').classList.remove('hidden');
+        }
+
+        function closeVotePad() { document.getElementById('vote-pad-panel').classList.add('hidden'); }
+
+        function triggerVoteNeon(value) {
+            document.getElementById('vote-pad-panel').classList.add('hidden');
+            document.getElementById('neon-top-left').innerHTML = `📸 รูปที่: <span class="vote-current-round-ui underline text-sm">${currentRound}</span>`;
+            document.getElementById('neon-badge-title').innerText = activeVoteTitle;
+            document.getElementById('neon-desc-text').classList.add('hidden');
+            
+            const mainText = document.getElementById('neon-main-text');
+            mainText.innerText = value.split(' ')[0];
+            mainText.className = "text-[22vh] sm:text-[35vh] font-black text-white leading-none drop-shadow-[0_12px_15px_rgba(0,0,0,0.4)] animate-pulse";
+            
+            document.getElementById('neon-controls-vote').classList.remove('hidden');
+            document.getElementById('neon-controls-psych').classList.add('hidden');
+            
+            const screen = document.getElementById('neon-sign-screen');
+            let numValue = parseInt(value);
+            if (!isNaN(numValue)) {
+                if (numValue <= 3) screen.className = "fixed inset-0 bg-rose-600 flex flex-col justify-between p-6 z-50 animate-fade-in";
+                else if (numValue <= 7) screen.className = "fixed inset-0 bg-amber-500 flex flex-col justify-between p-6 z-50 animate-fade-in";
+                else screen.className = "fixed inset-0 bg-emerald-600 flex flex-col justify-between p-6 z-50 animate-fade-in";
+            } else {
+                const bgClasses = ['bg-rose-600', 'bg-indigo-600', 'bg-emerald-600', 'bg-purple-600', 'bg-cyan-600'];
+                screen.className = `fixed inset-0 ${bgClasses[Math.floor(Math.random()*bgClasses.length)]} flex flex-col justify-between p-6 z-50 animate-fade-in`;
+            }
+            screen.classList.remove('hidden');
+        }
+
+        function backToPad() { 
+            document.getElementById('neon-sign-screen').classList.add('hidden'); 
+            if (document.getElementById('neon-controls-vote').classList.contains('hidden') === false) {
+                document.getElementById('vote-pad-panel').classList.remove('hidden'); 
+            }
+        }
+        
+        function nextVoteRound() { currentRound++; updateRoundUI(); document.getElementById('neon-sign-screen').classList.add('hidden'); document.getElementById('vote-pad-panel').classList.remove('hidden'); }
+
+        function openPsychCard(id, emoji, name, longDescription, bgClass) {
+            document.getElementById('neon-top-left').innerHTML = `🧠 หมวดจิตวิทยา (Sternberg)`;
+            document.getElementById('neon-badge-title').innerText = "ข้อมูลการ์ด";
+            
+            const mainText = document.getElementById('neon-main-text');
+            mainText.innerText = emoji;
+            mainText.className = "text-[12vh] sm:text-[16vh] font-black text-white mb-2 drop-shadow-md";
+
+            const descBox = document.getElementById('neon-desc-text');
+            descBox.innerHTML = `<h3 class="text-lg font-bold border-b border-white/20 pb-1 mb-2 text-white">${name}</h3><p class="text-xs sm:text-sm leading-relaxed text-white/95">${longDescription}</p>`;
+            descBox.classList.remove('hidden');
+
+            document.getElementById('neon-controls-vote').classList.add('hidden');
+            document.getElementById('neon-controls-psych').classList.remove('hidden');
+            
+            const screen = document.getElementById('neon-sign-screen');
+            screen.className = `fixed inset-0 ${bgClass} flex flex-col justify-between p-6 z-50 animate-fade-in`;
+            screen.classList.remove('hidden');
+        }
+
+        function closeToolsModal() { document.getElementById('tools-modal').classList.add('hidden'); if(countdownInterval) clearInterval(countdownInterval); }
+
+        function openToolModal(toolType) {
+            const container = document.getElementById('tools-modal-content');
+            if (toolType === 'wheel') {
+                container.innerHTML = `<h3 class="text-lg font-bold text-emerald-400 mb-4 text-center">🎡 วงล้อสุ่มกลุ่มนำเสนอ</h3><div id="wheel-display" class="w-32 h-32 rounded-full bg-slate-900 border-4 border-dashed border-emerald-500 mx-auto flex items-center justify-center text-2xl font-black text-white mb-6">-</div><button onclick="spinWheel()" class="w-full bg-emerald-600 py-3 rounded-xl font-bold text-sm">กดหมุนวงล้อสุ่ม!</button>`;
+            } 
+            else if (toolType === 'randnum') {
+                availableNumbers = [];
+                drawnNumbers = [];
+                container.innerHTML = `
+                    <h3 class="text-lg font-bold text-emerald-400 mb-2 text-center">🎲 สุ่มตัวเลขดิจิทัล</h3>
+                    <div class="flex gap-2 justify-center mb-3 text-slate-900 text-xs sm:text-sm">
+                        <input type="number" id="min-num" value="1" class="w-16 p-1.5 rounded text-center font-bold border border-slate-700"> ถึง 
+                        <input type="number" id="max-num" value="40" class="w-16 p-1.5 rounded text-center font-bold border border-slate-700">
+                    </div>
+                    <div class="flex justify-center items-center gap-2 mb-3 bg-slate-900/60 py-1.5 px-3 rounded-xl max-w-xs mx-auto border border-slate-700/50">
+                        <input type="checkbox" id="no-repeat-toggle" checked class="w-4 h-4 accent-emerald-500 cursor-pointer">
+                        <label for="no-repeat-toggle" class="text-xs text-slate-300 font-medium cursor-pointer select-none">สุ่มแล้วเอาออก (ไม่ซ้ำเลขเดิม)</label>
+                    </div>
+                    <div id="num-display" class="text-6xl font-black text-center my-4 py-5 bg-slate-900 rounded-2xl text-emerald-400 border border-dashed border-slate-700">-</div>
+                    <button onclick="randomNumberAction()" class="w-full bg-emerald-600 hover:bg-emerald-500 py-3 rounded-xl font-bold text-sm text-white transition mb-3">🎲 กดเริ่มสุ่มเลข</button>
+                    <div class="bg-slate-900/80 p-3 rounded-xl text-left border border-slate-700/40 text-xs">
+                        <div class="flex justify-between font-bold text-slate-400 mb-1">
+                            <span>📜 ประวัติเลขที่ออกแล้ว:</span>
+                            <span id="numbers-left-status">คงเหลือระบบ: -</span>
+                        </div>
+                        <div id="drawn-history-box" class="flex flex-wrap gap-1.5 text-slate-400 italic py-1 min-h-[2rem]">
+                            ยังไม่มีการสุ่ม...
+                        </div>
+                    </div>`;
+            } 
+            else if (toolType === 'names') {
+                container.innerHTML = `<h3 class="text-lg font-bold text-emerald-400 mb-2 text-center">👨‍🎓 สุ่มรายชื่อนักเรียน</h3><textarea id="name-list-input" class="w-full h-24 p-2 rounded bg-slate-900 text-xs border border-slate-700 text-slate-200" placeholder="ใส่รายชื่อ บรรทัดละ 1 ชื่อ"></textarea><div id="name-display" class="text-2xl font-bold text-center my-4 text-emerald-300 bg-slate-900/50 py-3 rounded-xl min-h-12 flex items-center justify-center">-</div><button onclick="randomNameAction()" class="w-full bg-emerald-600 py-3 rounded-xl font-bold text-sm">กดสุ่มรายชื่อ</button>`;
+            } 
+            else if (toolType === 'timer') {
+                container.innerHTML = `
+                    <h3 class="text-lg font-bold text-emerald-400 mb-4 text-center">⏱ จับเวลา & ⏳ นับถอยหลัง</h3>
+                    <div id="timer-display" class="text-5xl font-mono font-black text-center my-4 tracking-wider text-white">00:00</div>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700/60 mb-4 text-center">
+                        <span class="text-xs text-slate-400 block mb-2">⚙️ ตั้งเวลาสำหรับนับถอยหลัง</span>
+                        <div class="flex gap-2 justify-center items-center text-slate-900 font-bold">
+                            <input type="number" id="setup-min" value="1" min="0" max="60" class="w-16 p-1.5 rounded text-center"> <span class="text-slate-400 text-xs">นาที</span>
+                            <input type="number" id="setup-sec" value="0" min="0" max="59" class="w-16 p-1.5 rounded text-center"> <span class="text-slate-400 text-xs">วินาที</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 max-w-sm mx-auto">
+                        <button onclick="startTimerClock(false)" class="bg-indigo-600 hover:bg-indigo-500 py-2.5 rounded-xl text-xs font-bold text-white transition">⏱ จับเวลาเดินหน้า</button>
+                        <button onclick="startTimerClock(true)" class="bg-amber-600 hover:bg-amber-500 py-2.5 rounded-xl text-xs font-bold text-white transition">⏳ เริ่มนับถอยหลัง</button>
+                        <button onclick="clearInterval(countdownInterval); document.getElementById('timer-display').innerText='00:00';" class="bg-slate-700 hover:bg-slate-600 py-2 rounded-xl text-xs col-span-2 text-slate-300">🔄 รีเซ็ตนาฬิกา</button>
+                    </div>`;
+            }
+            document.getElementById('tools-modal').classList.remove('hidden');
+        }
+
+        function spinWheel() {
+            let d = document.getElementById('wheel-display'); let items = ['กลุ่ม A','กลุ่ม B','กลุ่ม C','กลุ่ม D','กลุ่ม E'];
+            let c = 0; let interval = setInterval(() => { d.innerText = items[Math.floor(Math.random()*items.length)]; c++; if(c>12) clearInterval(interval); }, 60);
+        }
+
+        function randomNumberAction() {
+            let min = parseInt(document.getElementById('min-num').value);
+            let max = parseInt(document.getElementById('max-num').value);
+            let isNoRepeat = document.getElementById('no-repeat-toggle').checked;
+            let display = document.getElementById('num-display');
+
+            if (isNaN(min) || isNaN(max) || min > max) { alert('กรุณาระบุช่วงตัวเลขให้ถูกต้องครับ'); return; }
+
+            if (isNoRepeat && availableNumbers.length === 0 && drawnNumbers.length === 0) {
+                for (let i = min; i <= max; i++) availableNumbers.push(i);
+            }
+
+            if (isNoRepeat && availableNumbers.length === 0) {
+                alert('🎉 สุ่มครบทุกตัวเลขในช่วงนี้เรียบร้อยแล้วครับ!');
+                return;
+            }
+
+            let count = 0;
+            let interval = setInterval(() => {
+                let tempNum;
+                if (isNoRepeat) {
+                    tempNum = availableNumbers[Math.floor(Math.random() * availableNumbers.length)];
+                } else {
+                    tempNum = Math.floor(Math.random() * (max - min + 1)) + min;
+                }
+                display.innerText = tempNum || '-';
+                count++;
+                
+                if (count > 10) {
+                    clearInterval(interval);
+                    
+                    let finalNumber;
+                    if (isNoRepeat) {
+                        let selectedIndex = Math.floor(Math.random() * availableNumbers.length);
+                        finalNumber = availableNumbers[selectedIndex];
+                        availableNumbers.splice(selectedIndex, 1);
+                        drawnNumbers.push(finalNumber);
+                        
+                        document.getElementById('numbers-left-status').innerText = `คงเหลือ: ${availableNumbers.length} ตัว`;
+                        document.getElementById('drawn-history-box').innerHTML = drawnNumbers.map(n => 
+                            `<span class="bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 border border-emerald-500/20 rounded">${n}</span>`
+                        ).join(' ');
+                    } else {
+                        finalNumber = Math.floor(Math.random() * (max - min + 1)) + min;
+                        document.getElementById('numbers-left-status').innerText = `โหมดซ้ำปกติ`;
+                        document.getElementById('drawn-history-box').innerText = `ไม่ได้เปิดโหมดล็อกเลขตัดออก`;
+                    }
+                    display.innerText = finalNumber;
+                }
+            }, 50);
+        }
+
+        function randomNameAction() {
+            let input = document.getElementById('name-list-input').value.trim(); if(!input) return;
+            let names = input.split('\n').filter(n => n.trim() !== ''); let d = document.getElementById('name-display');
+            let c = 0; let interval = setInterval(() => { d.innerText = names[Math.floor(Math.random()*names.length)]; c++; if(c>10) clearInterval(interval); }, 60);
+        }
+        
+        function startTimerClock(isCountdown) {
+            if(countdownInterval) clearInterval(countdownInterval);
+            let display = document.getElementById('timer-display');
+            let totalSeconds = 0;
+            if (isCountdown) {
+                let setupMin = parseInt(document.getElementById('setup-min').value) || 0;
+                let setupSec = parseInt(document.getElementById('setup-sec').value) || 0;
+                totalSeconds = (setupMin * 60) + setupSec;
+                if(totalSeconds <= 0) { alert('กรุณาตั้งเวลาให้มากกว่า 0 วินาทีครับ'); return; }
+            }
+            let min = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+            let sec = String(totalSeconds % 60).padStart(2, '0');
+            display.innerText = `${min}:${sec}`;
+            
+            countdownInterval = setInterval(() => {
+                if (isCountdown) { 
+                    totalSeconds--; 
+                    if(totalSeconds <= 0) { clearInterval(countdownInterval); display.innerText = "00:00"; alert('⏰ หมดเวลาแล้วครับคุณครู!'); return; } 
+                } else { totalSeconds++; }
+                let currentMin = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+                let currentSec = String(totalSeconds % 60).padStart(2, '0');
+                display.innerText = `${currentMin}:${currentSec}`;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
